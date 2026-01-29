@@ -1,7 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
 import './App.css';
 
-const API = '/api/subnets';
+// In dev, Vite proxies /api to backend. In production, set VITE_API_URL if API is on another origin.
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API = `${API_BASE}/api/subnets`;
+const API_PRICE = `${API_BASE}/api/price`;
 
 function formatPrice(s) {
   if (s == null || s === '') return '—';
@@ -164,7 +167,7 @@ export default function App() {
   useEffect(() => {
     async function fetchPrice() {
       try {
-        const res = await fetch('/api/price');
+        const res = await fetch(API_PRICE);
         if (!res.ok) return;
         const json = await res.json();
         const item = json?.data?.[0];

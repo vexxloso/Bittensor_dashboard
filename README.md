@@ -36,11 +36,20 @@ App runs at **http://localhost:3000** and proxies `/api` to the backend.
 
 ## Usage
 
+**Option A – Dev (client + backend separate)**
+
 1. Start MongoDB.
 2. Start backend: `cd backend && npm run dev`
 3. Start frontend: `cd client && npm run dev`
-4. Open http://localhost:3000
+4. Open http://localhost:3000 (Vite proxies `/api` to the backend).
 5. Click **Refresh** to pull subnet data (1–128); table updates when done.
+
+**Option B – Production (client built, served by backend)**
+
+1. Start MongoDB.
+2. Build client: `cd client && npm run build`
+3. Start backend: `cd backend && npm start`
+4. Open http://localhost:4000 — API and dashboard are served from the same server.
 
 ## Field index
 
